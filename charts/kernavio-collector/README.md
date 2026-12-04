@@ -158,8 +158,8 @@ helm show values stiravia/kernavio-collector --version <version>
 ## What the collector reads and sends
 
 **Kubernetes access.** A ClusterRole grants `get`, `list` and `watch` (read-only) on Deployments, StatefulSets,
-DaemonSets, ReplicaSets, CronJobs, Pods, Services, Ingresses, HTTPRoutes, ConfigMaps, Namespaces, Nodes and
-HorizontalPodAutoscalers. **There is no access to Secrets.** A Role in the collector's own namespace allows it to
+DaemonSets, ReplicaSets, CronJobs, Pods, Services, Ingresses, HTTPRoutes, ConfigMaps, Namespaces, Nodes,
+HorizontalPodAutoscalers and Events. **There is no access to Secrets.** A Role in the collector's own namespace allows it to
 create and update one ConfigMap, `kernavio-collector-state`, where it keeps its position.
 
 **What leaves the cluster:**
@@ -170,6 +170,10 @@ create and update one ConfigMap, `kernavio-collector-state`, where it keeps its 
 - Container environment variables whose name contains `PASSWORD`, `TOKEN`, `SECRET` or `KEY` are sent as
   `[REDACTED]`, and `user:password@` is removed from URLs.
 - Pods and Nodes are reduced to names, labels, images, scheduling, phase, readiness and restart counts.
+- Events: only `Warning` events with reasons triage uses (failed probes, back-offs, evictions, OOM kills, scheduling,
+  image, volume and node problems), reduced to the object involved, the reason, counts and times, and the first 512
+  characters of the message with anything that looks like a credential removed. A repeating event is sent at most once
+  a minute.
 
 **Pod security.** The collector runs as a non-root user (65532) with a read-only root filesystem, all Linux
 capabilities dropped and the `RuntimeDefault` seccomp profile.

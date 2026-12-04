@@ -2,8 +2,8 @@ apiVersion: v2
 name: kernavio-collector
 description: Watches a Kubernetes cluster and pushes changes to Kernavio over outbound HTTPS.
 type: application
-version: 0.1.0
-appVersion: "0.1.0"
+version: 0.2.0
+appVersion: "0.2.0"
 kubeVersion: ">=1.25.0-0"
 home: https://github.com/stiravia/helm-charts
 sources:
@@ -22,10 +22,10 @@ annotations:
   # (the publish workflow checks it).
   artifacthub.io/changes: |
     - kind: added
-      description: First release of the Kernavio collector chart
+      description: Collects Kubernetes Warning Events (allowlisted reasons, throttled); the ClusterRole gains read access to events
   artifacthub.io/images: |
     - name: kernavio-collector
-      image: ghcr.io/stiravia/images/kernavio-collector:0.1.0
+      image: ghcr.io/stiravia/images/kernavio-collector:0.2.0
   artifacthub.io/links: |
     - name: Chart files
       url: https://github.com/stiravia/helm-charts/tree/main/charts/kernavio-collector
