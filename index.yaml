@@ -3,6 +3,41 @@ entries:
   kernavio-collector:
   - annotations:
       artifacthub.io/changes: |
+        - kind: fixed
+          description: Pods keep why their containers last stopped (lastState.terminated reason, exit code, times), so an OOM kill stays visible while the container waits in CrashLoopBackOff
+      artifacthub.io/images: |
+        - name: kernavio-collector
+          image: ghcr.io/stiravia/images/kernavio-collector:0.2.1
+      artifacthub.io/links: |
+        - name: Chart files
+          url: https://github.com/stiravia/helm-charts/tree/main/charts/kernavio-collector
+        - name: Security
+          url: https://github.com/stiravia/helm-charts/blob/main/SECURITY.md
+      org.opencontainers.image.source: https://github.com/stiravia/helm-charts
+    apiVersion: v2
+    appVersion: 0.2.1
+    created: "2026-12-04T11:39:44.13860601Z"
+    description: Watches a Kubernetes cluster and pushes changes to Kernavio over
+      outbound HTTPS.
+    digest: d307b7bb5a8c1637d39416840ca74c5d47ad3b2d94809962c42b9eaff6fcddb6
+    home: https://github.com/stiravia/helm-charts
+    keywords:
+    - kubernetes
+    - inventory
+    - kernavio
+    kubeVersion: '>=1.25.0-0'
+    maintainers:
+    - name: Stiravia
+      url: https://github.com/stiravia
+    name: kernavio-collector
+    sources:
+    - https://github.com/stiravia/helm-charts/tree/main/charts/kernavio-collector
+    type: application
+    urls:
+    - https://github.com/stiravia/helm-charts/releases/download/kernavio-collector-0.2.1/kernavio-collector-0.2.1.tgz
+    version: 0.2.1
+  - annotations:
+      artifacthub.io/changes: |
         - kind: added
           description: Collects Kubernetes Warning Events (allowlisted reasons, throttled); the ClusterRole gains read access to events
       artifacthub.io/images: |
@@ -71,4 +106,4 @@ entries:
     urls:
     - https://github.com/stiravia/helm-charts/releases/download/kernavio-collector-0.1.0/kernavio-collector-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-04T07:57:30.919306169Z"
+generated: "2026-12-04T11:39:44.138615258Z"
