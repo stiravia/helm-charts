@@ -24,6 +24,27 @@ logLevel: info
 # calls configured through ConfigMaps in the dependency graph. false: ConfigMaps contribute no calls edges.
 configMapHosts: true
 
+# Honour the kernavio.io/share-values: "true" annotation on a ConfigMap: send that ConfigMap's values (keys named like
+# secrets excepted, credentials removed, 4 KiB per value). Unannotated ConfigMaps are only ever hashed. false: no
+# ConfigMap value is ever sent, annotated or not.
+configMapShareValues: true
+
+# Read-only access (get, list, watch) to optional groups of kinds that give triage more evidence. Turn a group off to
+# leave it out of the ClusterRole; the collector then skips those kinds and Kernavio has that much less to go on.
+rbac:
+  # Jobs: runs of batch work (migrations, backfills) near an incident.
+  jobs: true
+  # NetworkPolicies: which pods may reach which; shows policies that block traffic.
+  networkPolicies: true
+  # ResourceQuotas and LimitRanges: namespace limits that reject or constrain new pods.
+  quotas: true
+  # PersistentVolumeClaims, PersistentVolumes and StorageClasses: why a claim does not bind or a pod cannot be placed.
+  # Volume backends (server addresses, paths, disk IDs) are removed before sending; only the type is kept.
+  storage: true
+  # Validating and mutating admission webhook configurations: webhooks that can block pod creation. Certificates are
+  # removed and URL backends cut to scheme and host before sending.
+  admissionWebhooks: true
+
 resources:
   requests:
     cpu: 100m

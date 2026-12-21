@@ -2,8 +2,8 @@ apiVersion: v2
 name: kernavio-collector
 description: Watches a Kubernetes cluster and pushes changes to Kernavio over outbound HTTPS.
 type: application
-version: 0.2.1
-appVersion: "0.2.1"
+version: 0.3.0
+appVersion: "0.3.0"
 kubeVersion: ">=1.25.0-0"
 home: https://github.com/stiravia/helm-charts
 sources:
@@ -21,11 +21,19 @@ annotations:
   # Artifact Hub (artifacthub.io). Update `changes` for every release, and keep the image tag equal to appVersion
   # (the publish workflow checks it).
   artifacthub.io/changes: |
-    - kind: fixed
-      description: Pods keep why their containers last stopped (lastState.terminated reason, exit code, times), so an OOM kill stays visible while the container waits in CrashLoopBackOff
+    - kind: added
+      description: Optional read-only access to Jobs, NetworkPolicies, ResourceQuotas, LimitRanges, PersistentVolumeClaims, PersistentVolumes, StorageClasses and admission webhook configurations, each group switchable under rbac.* (all on by default)
+    - kind: added
+      description: ConfigMaps send a keyed hash per path inside JSON and YAML values (kernavio.paths), so Kernavio can say which setting changed without seeing it
+    - kind: added
+      description: ConfigMaps annotated kernavio.io/share-values="true" send their values (secret-named keys excepted, credentials removed); turn off with configMapShareValues=false
+    - kind: changed
+      description: Pods keep status.podIP; persistent volume backends, webhook certificates and webhook URL paths are removed before sending
+    - kind: changed
+      description: FailedPostStartHook and FailedKillPod Warning events are sent
   artifacthub.io/images: |
     - name: kernavio-collector
-      image: ghcr.io/stiravia/images/kernavio-collector:0.2.1
+      image: ghcr.io/stiravia/images/kernavio-collector:0.3.0
   artifacthub.io/links: |
     - name: Chart files
       url: https://github.com/stiravia/helm-charts/tree/main/charts/kernavio-collector

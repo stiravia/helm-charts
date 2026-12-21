@@ -62,6 +62,8 @@ spec:
               value: {{ .Values.cluster.id | quote }}
             - name: KERNAVIO_CONFIGMAP_HOSTS
               value: {{ .Values.configMapHosts | quote }}
+            - name: KERNAVIO_CONFIGMAP_SHARE_VALUES
+              value: {{ .Values.configMapShareValues | quote }}
             - name: POD_NAMESPACE
               valueFrom:
                 fieldRef:

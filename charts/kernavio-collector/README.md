@@ -140,6 +140,12 @@ Then remove the cluster in the Kernavio console, which revokes its API key.
 | `endpoint` | `https://ingest.kernavio.com` | Where the collector sends data |
 | `cluster.id` | `""` | Kernavio cluster ID, only written to the collector's logs |
 | `configMapHosts` | `true` | Send hostnames found in ConfigMap values (never the values) for the dependency graph |
+| `configMapShareValues` | `true` | Send the values of ConfigMaps annotated `kernavio.io/share-values: "true"`; `false` never sends any value |
+| `rbac.jobs` | `true` | Read Jobs |
+| `rbac.networkPolicies` | `true` | Read NetworkPolicies |
+| `rbac.quotas` | `true` | Read ResourceQuotas and LimitRanges |
+| `rbac.storage` | `true` | Read PersistentVolumeClaims, PersistentVolumes and StorageClasses |
+| `rbac.admissionWebhooks` | `true` | Read validating and mutating webhook configurations |
 | `logLevel` | `info` | `debug`, `info`, `warn` or `error` |
 | `image.repository` | `ghcr.io/stiravia/images/kernavio-collector` | Collector image |
 | `image.tag` | chart `appVersion` | Image tag |
@@ -162,14 +168,35 @@ DaemonSets, ReplicaSets, CronJobs, Pods, Services, Ingresses, HTTPRoutes, Config
 HorizontalPodAutoscalers and Events. **There is no access to Secrets.** A Role in the collector's own namespace allows it to
 create and update one ConfigMap, `kernavio-collector-state`, where it keeps its position.
 
+Optional groups, all read-only and on by default, give triage evidence about what stops pods from starting or
+talking. Each can be left out of the ClusterRole with its `rbac.*` value; the collector then skips those kinds
+without reporting an error.
+
+| Value | Kinds | Why Kernavio reads them |
+|---|---|---|
+| `rbac.jobs` | Jobs | Batch runs (migrations, backfills) that start near an incident |
+| `rbac.networkPolicies` | NetworkPolicies | Policies that block traffic to or from a workload |
+| `rbac.quotas` | ResourceQuotas, LimitRanges | Namespace limits that reject or constrain new pods |
+| `rbac.storage` | PersistentVolumeClaims, PersistentVolumes (cluster-wide), StorageClasses (cluster-wide) | Claims that do not bind, volumes pinned to unavailable nodes |
+| `rbac.admissionWebhooks` | Validating and mutating webhook configurations (cluster-wide) | Webhooks whose backend is down and blocks pod creation |
+
 **What leaves the cluster:**
 
 - Object metadata and specs of the kinds above, without `managedFields` and the last-applied annotation.
 - ConfigMap values are replaced by `sha256:<hash>` before they are sent. Only the hostnames found in them are sent,
-  for the dependency graph; set `configMapHosts=false` to turn that off.
+  for the dependency graph; set `configMapHosts=false` to turn that off. For values that are JSON or YAML documents,
+  each setting's path (`db.pool.max`) is sent with a hash keyed by the collector's API key, so Kernavio can tell
+  which setting changed but not its value.
+- A ConfigMap you annotate with `kernavio.io/share-values: "true"` also sends its values (useful for feature-flag
+  files), except keys named like secrets, with credentials removed and each value cut to 4 KiB. Set
+  `configMapShareValues=false` to never send values.
 - Container environment variables whose name contains `PASSWORD`, `TOKEN`, `SECRET` or `KEY` are sent as
   `[REDACTED]`, and `user:password@` is removed from URLs.
-- Pods and Nodes are reduced to names, labels, images, scheduling, phase, readiness and restart counts.
+- Pods and Nodes are reduced to names, labels, images, scheduling, phase, readiness and restart counts, plus the
+  pod IP (used to tell which workload a database client is).
+- PersistentVolumes keep capacity, class, claim and node affinity; the backend (server addresses, paths, disk IDs,
+  CSI attributes) is reduced to its type. Webhook configurations lose their CA certificates, and URL backends are
+  cut to scheme and host.
 - Events: only `Warning` events with reasons triage uses (failed probes, back-offs, evictions, OOM kills, scheduling,
   image, volume and node problems), reduced to the object involved, the reason, counts and times, and the first 512
   characters of the message with anything that looks like a credential removed. A repeating event is sent at most once
