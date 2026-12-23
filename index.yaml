@@ -3,6 +3,41 @@ entries:
   kernavio-collector:
   - annotations:
       artifacthub.io/changes: |
+        - kind: fixed
+          description: An env value or ConfigMap value that is only an address (a host, host:port or a URL without credentials) is no longer redacted when its name matches only on KEY (VALKEY_ADDR, KEYCLOAK_URL), so Kernavio can map the dependency; names with PASSWORD, TOKEN or SECRET are always redacted
+      artifacthub.io/images: |
+        - name: kernavio-collector
+          image: ghcr.io/stiravia/images/kernavio-collector:0.3.1
+      artifacthub.io/links: |
+        - name: Chart files
+          url: https://github.com/stiravia/helm-charts/tree/main/charts/kernavio-collector
+        - name: Security
+          url: https://github.com/stiravia/helm-charts/blob/main/SECURITY.md
+      org.opencontainers.image.source: https://github.com/stiravia/helm-charts
+    apiVersion: v2
+    appVersion: 0.3.1
+    created: "2026-12-23T10:00:09.932162357Z"
+    description: Watches a Kubernetes cluster and pushes changes to Kernavio over
+      outbound HTTPS.
+    digest: b1d05d257763e5ad81ccb949a800fd3394d7df2a6170b9082686b45ecf27476a
+    home: https://github.com/stiravia/helm-charts
+    keywords:
+    - kubernetes
+    - inventory
+    - kernavio
+    kubeVersion: '>=1.25.0-0'
+    maintainers:
+    - name: Stiravia
+      url: https://github.com/stiravia
+    name: kernavio-collector
+    sources:
+    - https://github.com/stiravia/helm-charts/tree/main/charts/kernavio-collector
+    type: application
+    urls:
+    - https://github.com/stiravia/helm-charts/releases/download/kernavio-collector-0.3.1/kernavio-collector-0.3.1.tgz
+    version: 0.3.1
+  - annotations:
+      artifacthub.io/changes: |
         - kind: added
           description: Optional read-only access to Jobs, NetworkPolicies, ResourceQuotas, LimitRanges, PersistentVolumeClaims, PersistentVolumes, StorageClasses and admission webhook configurations, each group switchable under rbac.* (all on by default)
         - kind: added
@@ -149,4 +184,4 @@ entries:
     urls:
     - https://github.com/stiravia/helm-charts/releases/download/kernavio-collector-0.1.0/kernavio-collector-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-21T11:56:04.442591585Z"
+generated: "2026-12-23T10:00:09.932179242Z"
