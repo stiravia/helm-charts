@@ -2,8 +2,8 @@ apiVersion: v2
 name: kernavio-collector
 description: Watches a Kubernetes cluster and pushes changes to Kernavio over outbound HTTPS.
 type: application
-version: 0.3.0
-appVersion: "0.3.0"
+version: 0.3.1
+appVersion: "0.3.1"
 kubeVersion: ">=1.25.0-0"
 home: https://github.com/stiravia/helm-charts
 sources:
@@ -21,19 +21,11 @@ annotations:
   # Artifact Hub (artifacthub.io). Update `changes` for every release, and keep the image tag equal to appVersion
   # (the publish workflow checks it).
   artifacthub.io/changes: |
-    - kind: added
-      description: Optional read-only access to Jobs, NetworkPolicies, ResourceQuotas, LimitRanges, PersistentVolumeClaims, PersistentVolumes, StorageClasses and admission webhook configurations, each group switchable under rbac.* (all on by default)
-    - kind: added
-      description: ConfigMaps send a keyed hash per path inside JSON and YAML values (kernavio.paths), so Kernavio can say which setting changed without seeing it
-    - kind: added
-      description: ConfigMaps annotated kernavio.io/share-values="true" send their values (secret-named keys excepted, credentials removed); turn off with configMapShareValues=false
-    - kind: changed
-      description: Pods keep status.podIP; persistent volume backends, webhook certificates and webhook URL paths are removed before sending
-    - kind: changed
-      description: FailedPostStartHook and FailedKillPod Warning events are sent
+    - kind: fixed
+      description: An env value or ConfigMap value that is only an address (a host, host:port or a URL without credentials) is no longer redacted when its name matches only on KEY (VALKEY_ADDR, KEYCLOAK_URL), so Kernavio can map the dependency; names with PASSWORD, TOKEN or SECRET are always redacted
   artifacthub.io/images: |
     - name: kernavio-collector
-      image: ghcr.io/stiravia/images/kernavio-collector:0.3.0
+      image: ghcr.io/stiravia/images/kernavio-collector:0.3.1
   artifacthub.io/links: |
     - name: Chart files
       url: https://github.com/stiravia/helm-charts/tree/main/charts/kernavio-collector
