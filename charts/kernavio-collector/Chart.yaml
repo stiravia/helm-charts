@@ -2,8 +2,8 @@ apiVersion: v2
 name: kernavio-collector
 description: Watches a Kubernetes cluster and pushes changes to Kernavio over outbound HTTPS.
 type: application
-version: 0.3.1
-appVersion: "0.3.1"
+version: 0.3.2
+appVersion: "0.3.2"
 kubeVersion: ">=1.25.0-0"
 home: https://github.com/stiravia/helm-charts
 sources:
@@ -21,11 +21,13 @@ annotations:
   # Artifact Hub (artifacthub.io). Update `changes` for every release, and keep the image tag equal to appVersion
   # (the publish workflow checks it).
   artifacthub.io/changes: |
-    - kind: fixed
-      description: An env value or ConfigMap value that is only an address (a host, host:port or a URL without credentials) is no longer redacted when its name matches only on KEY (VALKEY_ADDR, KEYCLOAK_URL), so Kernavio can map the dependency; names with PASSWORD, TOKEN or SECRET are always redacted
+    - kind: added
+      description: Kubelet's Normal Killing Events (reason Killing) are watched as well as Warning Events, filtered by the API server, so Kernavio can tell a liveness-probe kill from a crash
+    - kind: added
+      description: ConfigMaps carry who wrote them (field manager, operation, time, whether it wrote the data) under kernavio.managers, so Kernavio can say where a changed value can be read back; field paths and values are still not sent
   artifacthub.io/images: |
     - name: kernavio-collector
-      image: ghcr.io/stiravia/images/kernavio-collector:0.3.1
+      image: ghcr.io/stiravia/images/kernavio-collector:0.3.2
   artifacthub.io/links: |
     - name: Chart files
       url: https://github.com/stiravia/helm-charts/tree/main/charts/kernavio-collector
