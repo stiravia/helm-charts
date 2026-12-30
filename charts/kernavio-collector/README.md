@@ -141,6 +141,7 @@ Then remove the cluster in the Kernavio console, which revokes its API key.
 | `cluster.id` | `""` | Kernavio cluster ID, only written to the collector's logs |
 | `configMapHosts` | `true` | Send hostnames found in ConfigMap values (never the values) for the dependency graph |
 | `configMapShareValues` | `true` | Send the values of ConfigMaps annotated `kernavio.io/share-values: "true"`; `false` never sends any value |
+| `configMapDiff` | `false` | With each ConfigMap update, send the before and after of changed values that are short (64 characters, one line) and not secret-looking, so Kernavio can name the value to restore |
 | `rbac.jobs` | `true` | Read Jobs |
 | `rbac.networkPolicies` | `true` | Read NetworkPolicies |
 | `rbac.quotas` | `true` | Read ResourceQuotas and LimitRanges |

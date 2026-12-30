@@ -64,6 +64,8 @@ spec:
               value: {{ .Values.configMapHosts | quote }}
             - name: KERNAVIO_CONFIGMAP_SHARE_VALUES
               value: {{ .Values.configMapShareValues | quote }}
+            - name: KERNAVIO_CONFIGMAP_DIFF
+              value: {{ .Values.configMapDiff | quote }}
             - name: POD_NAMESPACE
               valueFrom:
                 fieldRef:

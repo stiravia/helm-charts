@@ -29,6 +29,13 @@ configMapHosts: true
 # ConfigMap value is ever sent, annotated or not.
 configMapShareValues: true
 
+# Send, with each ConfigMap update, the before and after of each changed value that is short (at most 64
+# characters, one line) and not secret-looking: keys and paths named like secrets, credentials in URLs, key=value
+# secrets, bearer tokens and token-like strings are withheld. A value is a key's whole text, or one leaf inside a JSON
+# or YAML value. Lets Kernavio say which value to restore after a bad config change. Off by default because it sends
+# values of ConfigMaps that did not opt in with kernavio.io/share-values.
+configMapDiff: false
+
 # Read-only access (get, list, watch) to optional groups of kinds that give triage more evidence. Turn a group off to
 # leave it out of the ClusterRole; the collector then skips those kinds and Kernavio has that much less to go on.
 rbac:
